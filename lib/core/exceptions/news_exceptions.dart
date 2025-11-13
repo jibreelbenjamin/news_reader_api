@@ -1,0 +1,22 @@
+// Jangan seneng copy repo orang, bikin sendiri jgn goblok kayak dpr
+class NewsException implements Exception {
+  final String message;
+  final int? statusCode;
+
+  NewsException(this.message, [this.statusCode]);
+
+  @override
+  String toString() => 'NewsException: $message${statusCode != null ? ' ($statusCode)' : ''}';
+}
+
+class NetworkException extends NewsException {
+  NetworkException(super.message);
+}
+
+class ApiKeyException extends NewsException {
+  ApiKeyException() : super('API key is invalid or missing');
+}
+
+class NoInternetException extends NewsException {
+  NoInternetException() : super('No internet connection');
+}
